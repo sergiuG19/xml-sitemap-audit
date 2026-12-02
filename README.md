@@ -1,8 +1,14 @@
 # xml-sitemap-audit
 
-Zero-dependency TypeScript engine for auditing, repairing, normalizing, and generating Google-compliant XML sitemaps (`sitemaps.org` 0.9).
+Zero-dependency TypeScript/ESM library for auditing, repairing, normalizing, and generating Google-compliant XML sitemaps (`sitemaps.org` 0.9).
 
 **Live Interactive Web Tool:** [XML Sitemap Generator, Validator & URL Extractor on ToolsMetrics](https://www.toolsmetrics.com/xml-sitemap-generator)
+
+## Installation
+
+```bash
+npm install xml-sitemap-audit
+```
 
 ## Features
 
@@ -19,7 +25,7 @@ import {
   repairSitemapXml,
   generateCleanSitemaps,
   buildDirectoryArchitectureTree,
-} from './src/index.ts';
+} from 'xml-sitemap-audit';
 
 const audit = validateAndAuditSitemapXml(rawXmlString);
 console.log({
@@ -28,7 +34,7 @@ console.log({
   issues: audit.issues.length,
 });
 
-const { repairedXml, changesCount } = repairSitemapXml(rawXmlString, {
+const { repairedXml } = repairSitemapXml(rawXmlString, {
   cleanGoogleStrict: true,
   stripTracking: true,
   forceHttps: true,
@@ -39,10 +45,11 @@ const tree = buildDirectoryArchitectureTree(audit.entries);
 console.log(tree);
 ```
 
-## Running Tests
+## Development
 
 ```bash
-node --test tests/**/*.test.mjs
+npm run build
+npm test
 ```
 
 ## License

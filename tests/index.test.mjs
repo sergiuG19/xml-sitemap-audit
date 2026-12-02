@@ -9,7 +9,7 @@ import {
   repairSitemapXml,
   buildDirectoryArchitectureTree,
   generateCleanSitemaps,
-} from '../src/index.ts';
+} from '../dist/index.js';
 
 test('xml-sitemap-audit core engine', async (t) => {
   await t.test('escapes XML entities without double-escaping', () => {
