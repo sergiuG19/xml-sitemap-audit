@@ -1,0 +1,32 @@
+{
+  "name": "xml-sitemap-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript XML Sitemap 0.9 audit, repair, canonical normalizer, directory architecture tree builder, and auto-splitting sitemap generator.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/**/*.test.mjs"
+  },
+  "keywords": [
+    "sitemap",
+    "xml-sitemap",
+    "seo-audit",
+    "technical-seo",
+    "sitemapindex",
+    "canonical",
+    "typescript"
+  ],
+  "author": "Sergiu Golub",
+  "license": "MIT",
+  "homepage": "https://www.toolsmetrics.com/xml-sitemap-generator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergiuG19/xml-sitemap-audit.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
