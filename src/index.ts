@@ -756,7 +756,7 @@ export const generateCleanSitemaps = (
   }
 
   // Base origin detection for sitemap_index.xml and robots.txt
-  let baseOrigin = config.baseDomainForIndex?.trim();
+  let baseOrigin = config.baseDomainForIndex?.trim().replace(/\/+$/, '');
   if (!baseOrigin && cleanList.length > 0) {
     try {
       baseOrigin = new URL(cleanList[0]).origin;

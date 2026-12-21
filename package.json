@@ -1,6 +1,6 @@
 {
   "name": "xml-sitemap-audit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript XML Sitemap 0.9 audit, repair, canonical normalizer, directory architecture tree builder, and auto-splitting sitemap generator.",
   "type": "module",
   "main": "./dist/index.js",

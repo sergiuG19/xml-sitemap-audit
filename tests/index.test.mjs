@@ -91,5 +91,27 @@ test('xml-sitemap-audit core engine', async (t) => {
     assert.equal(split.isSplit, true);
     assert.equal(split.files.length, 3);
     assert.equal(split.files[0].filename, 'sitemap_index.xml');
+    assert.ok(split.robotsTxtSnippet.includes('Sitemap: https://example.com/sitemap_index.xml'));
+
+    const trailingSlashRes = generateCleanSitemaps(
+      ['https://mysite.example/page'],
+      {
+        googleStrictLeanMode: true,
+        includeLastmod: true,
+        lastmodDate: '2026-12-21',
+        defaultChangefreq: 'weekly',
+        defaultPriority: '0.8',
+        stripTrackingParams: true,
+        removeHashFragments: true,
+        forceHttps: true,
+        trailingSlashRule: 'preserve',
+        autoEscapeEntities: true,
+        buildHreflangs: false,
+        maxUrlsPerFile: 50000,
+        baseDomainForIndex: 'https://mysite.example///',
+      }
+    );
+    assert.ok(trailingSlashRes.robotsTxtSnippet.includes('Sitemap: https://mysite.example/sitemap.xml'));
+    assert.ok(!trailingSlashRes.robotsTxtSnippet.includes('//sitemap.xml'));
   });
 });
